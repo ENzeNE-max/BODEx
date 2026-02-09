@@ -1,0 +1,960 @@
+<!-- <?xml version="1.0" encoding="utf-8"?> -->
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="urdf0527">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0749774419246168 0.00248794670676651 -0.00256796329736189"
+        rpy="0 0 0" />
+      <mass
+        value="0.261281293266902" />
+      <inertia
+        ixx="0.00015624481482016"
+        ixy="1.01890328477564E-05"
+        ixz="-1.37887814908079E-06"
+        iyy="0.000267227337259154"
+        iyz="2.08359613178134E-07"
+        izz="0.000403732386492576" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="finger1_link1">
+    <inertial>
+      <origin
+        xyz="0.021662152045435 0.00282766967677789 0.000732519103295151"
+        rpy="0 0 0" />
+      <mass
+        value="0.0161478109710028" />
+      <inertia
+        ixx="8.95535357635063E-07"
+        ixy="-7.21509356398735E-07"
+        ixz="-8.42402233232087E-08"
+        iyy="2.95282605546069E-06"
+        iyz="-2.40488773530289E-08"
+        izz="3.37282873690595E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger1_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger1_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger1_joint1"
+    type="revolute">
+    <origin
+      xyz="0.139711504497748 -0.0354703729301059 -0.01"
+      rpy="1.5707963267949 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="finger1_link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger1_link2">
+    <inertial>
+      <origin
+        xyz="0.0225495577495949 -0.000496392966699219 -8.54021741473338E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00754947712010836" />
+      <inertia
+        ixx="2.54545843702794E-07"
+        ixy="-6.15016940533282E-08"
+        ixz="7.14918400104835E-10"
+        iyy="1.52560030150288E-06"
+        iyz="2.35266850283286E-10"
+        izz="1.52355039159605E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger1_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger1_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger1_joint2"
+    type="revolute">
+    <origin
+      xyz="0.0438929235163777 0.00980111560045458 0.00153277466443636"
+      rpy="-0.0134078304550485 -0.0322298311002304 0.394311433097537" />
+    <parent
+      link="finger1_link1" />
+    <child
+      link="finger1_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger1_tip_link">
+    <inertial>
+      <origin
+        xyz="-0.0294504422504052 -0.000496392966699212 -8.54021741473338E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00754947712010836" />
+      <inertia
+        ixx="2.54545843702794E-07"
+        ixy="-6.15016940533279E-08"
+        ixz="7.14918400104702E-10"
+        iyy="1.52560030150288E-06"
+        iyz="2.35266850283271E-10"
+        izz="1.52355039159605E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger1_tip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger1_tip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger1_tip_joint"
+    type="fixed">
+    <origin
+      xyz="0.052 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="finger1_link2" />
+    <child
+      link="finger1_tip_link" />
+    <axis
+      xyz="0 0 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger2_link1">
+    <inertial>
+      <origin
+        xyz="0.0217700414192232 -0.00196098024013781 -2.39167338257837E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0161478098947318" />
+      <inertia
+        ixx="6.83487652260428E-07"
+        ixy="-2.15483592418945E-07"
+        ixz="2.56116424526395E-09"
+        iyy="3.16201406732111E-06"
+        iyz="6.02093023823828E-10"
+        izz="3.37568738612348E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger2_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger2_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger2_joint1"
+    type="revolute">
+    <origin
+      xyz="0.144789527326395 -0.011449881125326 -0.01"
+      rpy="1.5707963267949 -0.219562419900887 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="finger2_link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger2_link2">
+    <inertial>
+      <origin
+        xyz="0.0225498606920028 -0.000496264248849576 -8.33012981122337E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00754972176742134" />
+      <inertia
+        ixx="2.54561037846681E-07"
+        ixy="-6.15074526423816E-08"
+        ixz="7.05279678524522E-10"
+        iyy="1.52562076957978E-06"
+        iyz="2.27519584541384E-10"
+        izz="1.52356776964689E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger2_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger2_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger2_joint2"
+    type="revolute">
+    <origin
+      xyz="0.045 0 0"
+      rpy="0 0 0.174532925199433" />
+    <parent
+      link="finger2_link1" />
+    <child
+      link="finger2_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger2_tip_link">
+    <inertial>
+      <origin
+        xyz="-0.0294501393079972 -0.000496264248849569 -8.33012981122164E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00754972176742134" />
+      <inertia
+        ixx="2.54561037846681E-07"
+        ixy="-6.15074526423818E-08"
+        ixz="7.05279678525043E-10"
+        iyy="1.52562076957978E-06"
+        iyz="2.27519584541529E-10"
+        izz="1.52356776964689E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger2_tip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger2_tip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger2_tip_joint"
+    type="fixed">
+    <origin
+      xyz="0.052 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="finger2_link2" />
+    <child
+      link="finger2_tip_link" />
+    <axis
+      xyz="0 0 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger3_link1">
+    <inertial>
+      <origin
+        xyz="0.0217700431230757 -0.00196098329177594 -2.39129093441478E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0161478026957329" />
+      <inertia
+        ixx="6.83487360259712E-07"
+        ixy="-2.15484084693702E-07"
+        ixz="2.56053932616449E-09"
+        iyy="3.16201311036444E-06"
+        iyz="6.01697050535814E-10"
+        izz="3.37568602665714E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger3_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger3_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger3_joint1"
+    type="revolute">
+    <origin
+      xyz="0.139851102484558 0.0125730473713246 -0.01"
+      rpy="1.5707963267949 -0.219562419900887 0.034906585039822" />
+    <parent
+      link="base_link" />
+    <child
+      link="finger3_link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger3_link2">
+    <inertial>
+      <origin
+        xyz="0.0225498948631092 -0.000496287781043207 -8.38182902525297E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00754978903079213" />
+      <inertia
+        ixx="2.54562962572445E-07"
+        ixy="-6.15109239920066E-08"
+        ixz="7.05785578476896E-10"
+        iyy="1.52564493971741E-06"
+        iyz="2.26386409118138E-10"
+        izz="1.52359337965829E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger3_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger3_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger3_joint2"
+    type="revolute">
+    <origin
+      xyz="0.045 0 0"
+      rpy="0 0 0.174532925199434" />
+    <parent
+      link="finger3_link1" />
+    <child
+      link="finger3_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger3_tip_link">
+    <inertial>
+      <origin
+        xyz="-0.0294501051368908 -0.000496287781043207 -8.3818290252495E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00754978903079212" />
+      <inertia
+        ixx="2.54562962572445E-07"
+        ixy="-6.15109239920071E-08"
+        ixz="7.05785578477067E-10"
+        iyy="1.52564493971741E-06"
+        iyz="2.26386409118027E-10"
+        izz="1.52359337965829E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger3_tip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger3_tip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger3_tip_joint"
+    type="fixed">
+    <origin
+      xyz="0.052 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="finger3_link2" />
+    <child
+      link="finger3_tip_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="finger4_link1">
+    <inertial>
+      <origin
+        xyz="0.021770048947567 -0.00196098092708793 -2.3912893030522E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0161478023332509" />
+      <inertia
+        ixx="6.83487333405193E-07"
+        ixy="-2.15483953005307E-07"
+        ixz="2.56091157624903E-09"
+        iyy="3.16201303315994E-06"
+        iyz="6.02060343919117E-10"
+        izz="3.37568612697804E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger4_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger4_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger4_joint1"
+    type="revolute">
+    <origin
+      xyz="0.136896154952389 0.0364455647085453 -0.01"
+      rpy="1.5707963267949 -0.219562419900887 0.069813170080033" />
+    <parent
+      link="base_link" />
+    <child
+      link="finger4_link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger4_link2">
+    <inertial>
+      <origin
+        xyz="0.0225498796051115 -0.000496273044611702 -8.41517526671554E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00754981352771274" />
+      <inertia
+        ixx="2.54565012152493E-07"
+        ixy="-6.15131504517605E-08"
+        ixz="7.06322973187321E-10"
+        iyy="1.52564455935929E-06"
+        iyz="2.26855484448241E-10"
+        izz="1.52359307554641E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger4_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger4_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger4_joint2"
+    type="revolute">
+    <origin
+      xyz="0.045 0 0"
+      rpy="0 0 0.174532925199434" />
+    <parent
+      link="finger4_link1" />
+    <child
+      link="finger4_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="finger4_tip_link">
+    <inertial>
+      <origin
+        xyz="-0.0294501203948885 -0.000496273044611688 -8.41517526672941E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.00754981352771273" />
+      <inertia
+        ixx="2.54565012152493E-07"
+        ixy="-6.15131504517606E-08"
+        ixz="7.06322973187718E-10"
+        iyy="1.52564455935929E-06"
+        iyz="2.26855484448351E-10"
+        izz="1.52359307554641E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger4_tip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/finger4_tip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="finger4_tip_joint"
+    type="fixed">
+    <origin
+      xyz="0.052 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="finger4_link2" />
+    <child
+      link="finger4_tip_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="thumb_side_link">
+    <inertial>
+      <origin
+        xyz="0.0154346106829934 -0.00177488485861957 0.00216034358842003"
+        rpy="0 0 0" />
+      <mass
+        value="0.00634824204633367" />
+      <inertia
+        ixx="9.47759648244546E-07"
+        ixy="1.76559203819972E-08"
+        ixz="-1.04410435565708E-07"
+        iyy="1.15921359937802E-06"
+        iyz="-5.75266708354767E-10"
+        izz="7.26972767786042E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/thumb_side_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/thumb_side_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_side_joint"
+    type="revolute">
+    <origin
+      xyz="0.047450000000002 -0.0324498811253065 0.000499999999999943"
+      rpy="-1.5707963267949 0 -1.5707963267949" />
+    <parent
+      link="base_link" />
+    <child
+      link="thumb_side_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.75"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_link1">
+    <inertial>
+      <origin
+        xyz="0.0231792709979995 0.00149449971746859 1.9764266626577E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0150576643639414" />
+      <inertia
+        ixx="6.21303317866699E-07"
+        ixy="4.52342980230925E-08"
+        ixz="-9.28102064208349E-10"
+        iyy="2.64766197440397E-06"
+        iyz="2.04346869510215E-10"
+        izz="2.81149999491315E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/thumb_link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/thumb_link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_joint1"
+    type="revolute">
+    <origin
+      xyz="0.0245 -0.002 0.00925"
+      rpy="-1.5708 -0.21956 0" />
+    <parent
+      link="thumb_side_link" />
+    <child
+      link="thumb_link1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.05"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_link2">
+    <inertial>
+      <origin
+        xyz="0.0225498832868316 -0.000496255575698906 -8.32068141157476E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.0075497352822419" />
+      <inertia
+        ixx="2.54561645482881E-07"
+        ixy="-6.15078991776236E-08"
+        ixz="7.04668781180852E-10"
+        iyy="1.52562203270359E-06"
+        iyz="2.27203714410878E-10"
+        izz="1.52356897286477E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/thumb_link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/thumb_link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_joint2"
+    type="revolute">
+    <origin
+      xyz="0.045 0 0"
+      rpy="-3.1416 0 -0.17453" />
+    <parent
+      link="thumb_link1" />
+    <child
+      link="thumb_link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="1.4"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="thumb_tip_link">
+    <inertial>
+      <origin
+        xyz="-0.0294501167131683 -0.00049625557569891 -8.32068141157043E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.0075497352822419" />
+      <inertia
+        ixx="2.54561645482881E-07"
+        ixy="-6.15078991776235E-08"
+        ixz="7.04668781180894E-10"
+        iyy="1.52562203270359E-06"
+        iyz="2.27203714410916E-10"
+        izz="1.52356897286477E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/thumb_tip_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="/home/enzo/dexterous_hand/asset/urdf0527/meshes/thumb_tip_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="thumb_tip_joint"
+    type="fixed">
+    <origin
+      xyz="0.052 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="thumb_link2" />
+    <child
+      link="thumb_tip_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

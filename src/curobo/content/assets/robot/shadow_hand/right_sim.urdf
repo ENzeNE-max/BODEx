@@ -4,21 +4,21 @@
       <visual name="forearm_0">
          <origin xyz="-0.0006274281916165553 2.5023159453650283e-05 0.006174842104832059" rpy="1.2117729232060683 -1.5707754380241972 1.9125508984262103"/>
          <geometry>
-            <mesh filename="stl/forearm_0.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/forearm_0.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
       <visual name="forearm_1">
          <origin xyz="0.000893298872235559 4.97185265354338e-07 0.10642138763934732" rpy="0.04194673297001396 -0.0002782271006374071 1.5768021406033002"/>
          <geometry>
-            <mesh filename="stl/forearm_1.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/forearm_1.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
       <!-- <visual name="forearm_collision">
          <origin xyz="-2.3000312765045747e-08 -2.164897719253595e-08 0.0927456223223767" rpy="0.0 0.0 0.0"/>
          <geometry>
-            <mesh filename="stl/forearm_collision.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/forearm_collision.stl"/>
          </geometry>
          <material name="white"/>
       </visual> -->
@@ -27,7 +27,7 @@
       <visual name="wrist">
          <origin xyz="0.0026493678443454513 2.2619274745282502e-05 0.01606431384985827" rpy="1.5546762010448698 -0.0015692253144186097 1.5706727051126772"/>
          <geometry>
-            <mesh filename="stl/right_wrist.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/right_wrist.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -43,7 +43,7 @@
       <visual name="palm">
          <origin xyz="0.005374445170477271 -0.0022442906559082794 0.03201294312033412" rpy="0.2100458392356129 0.08313278223257159 1.5503210950325148"/>
          <geometry>
-            <mesh filename="stl/right_palm.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/right_palm.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -59,7 +59,7 @@
       <visual name="f_knuckle">
          <origin xyz="-8.015943942283821e-06 0.00028383334511582203 0.0003141144870240873" rpy="0.4761390295154802 0.007276744315003247 -0.01128884895567703"/>
          <geometry>
-            <mesh filename="stl/f_knuckle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_knuckle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -75,7 +75,7 @@
       <visual name="f_proximal">
          <origin xyz="1.2104673000657597e-06 9.76175282387983e-06 0.022880653343431333" rpy="-7.135757573614219e-06 0.01189393423812235 1.5705980355726104"/>
          <geometry>
-            <mesh filename="stl/f_proximal.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_proximal.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -91,7 +91,7 @@
       <visual name="f_middle">
          <origin xyz="-2.7197407046965675e-06 -3.219283283025054e-05 0.011511409944870538" rpy="-1.5154077996843905e-05 -0.00025673504362555555 1.5707963267948966"/>
          <geometry>
-            <mesh filename="stl/f_middle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_middle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -107,7 +107,7 @@
       <visual name="f_distal_pst">
          <origin xyz="-2.398434946392576e-05 0.00042073257364413626 0.017646475317320408" rpy="1.9593220200595154e-05 0.002689843516656243 1.582276007411751"/>
          <geometry>
-            <mesh filename="stl/f_distal_pst.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_distal_pst.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -123,7 +123,7 @@
       <visual name="f_knuckle">
          <origin xyz="-8.015943942283821e-06 0.00028383334511582203 0.0003141144870240873" rpy="0.4761390295154802 0.007276744315003247 -0.01128884895567703"/>
          <geometry>
-            <mesh filename="stl/f_knuckle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_knuckle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -139,7 +139,7 @@
       <visual name="f_proximal">
          <origin xyz="1.2104673000657597e-06 9.76175282387983e-06 0.022880653343431333" rpy="-7.135757573614219e-06 0.01189393423812235 1.5705980355726104"/>
          <geometry>
-            <mesh filename="stl/f_proximal.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_proximal.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -155,7 +155,7 @@
       <visual name="f_middle">
          <origin xyz="-2.7197407046965675e-06 -3.219283283025054e-05 0.011511409944870538" rpy="-1.5154077996843905e-05 -0.00025673504362555555 1.5707963267948966"/>
          <geometry>
-            <mesh filename="stl/f_middle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_middle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -171,7 +171,7 @@
       <visual name="f_distal_pst">
          <origin xyz="-2.398434946392576e-05 0.00042073257364413626 0.017646475317320408" rpy="1.9593220200595154e-05 0.002689843516656243 1.582276007411751"/>
          <geometry>
-            <mesh filename="stl/f_distal_pst.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_distal_pst.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -187,7 +187,7 @@
       <visual name="f_knuckle">
          <origin xyz="-8.015943942283821e-06 0.00028383334511582203 0.0003141144870240873" rpy="0.4761390295154802 0.007276744315003247 -0.01128884895567703"/>
          <geometry>
-            <mesh filename="stl/f_knuckle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_knuckle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -203,7 +203,7 @@
       <visual name="f_proximal">
          <origin xyz="1.2104673000657597e-06 9.76175282387983e-06 0.022880653343431333" rpy="-7.135757573614219e-06 0.01189393423812235 1.5705980355726104"/>
          <geometry>
-            <mesh filename="stl/f_proximal.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_proximal.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -219,7 +219,7 @@
       <visual name="f_middle">
          <origin xyz="-2.7197407046965675e-06 -3.219283283025054e-05 0.011511409944870538" rpy="-1.5154077996843905e-05 -0.00025673504362555555 1.5707963267948966"/>
          <geometry>
-            <mesh filename="stl/f_middle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_middle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -235,7 +235,7 @@
       <visual name="f_distal_pst">
          <origin xyz="-2.398434946392576e-05 0.00042073257364413626 0.017646475317320408" rpy="1.9593220200595154e-05 0.002689843516656243 1.582276007411751"/>
          <geometry>
-            <mesh filename="stl/f_distal_pst.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_distal_pst.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -251,7 +251,7 @@
       <visual name="lf_metacarpal">
          <origin xyz="-0.01889428  0.00066234  0.03130367" rpy="-0.8420695670279069 0.04469723682216371 1.565424596377065"/>
          <geometry>
-            <mesh filename="stl/right_lf_metacarpal.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/right_lf_metacarpal.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -269,7 +269,7 @@
       <visual name="f_knuckle">
          <origin xyz="-8.015943942283821e-06 0.00028383334511582203 0.0003141144870240873" rpy="0.4761390295154802 0.007276744315003247 -0.01128884895567703"/>
          <geometry>
-            <mesh filename="stl/f_knuckle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_knuckle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -286,7 +286,7 @@
       <visual name="f_proximal">
          <origin xyz="1.2104673000657597e-06 9.76175282387983e-06 0.022880653343431333" rpy="-7.135757573614219e-06 0.01189393423812235 1.5705980355726104"/>
          <geometry>
-            <mesh filename="stl/f_proximal.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_proximal.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -302,7 +302,7 @@
       <visual name="f_middle">
          <origin xyz="-2.7197407046965675e-06 -3.219283283025054e-05 0.011511409944870538" rpy="-1.5154077996843905e-05 -0.00025673504362555555 1.5707963267948966"/>
          <geometry>
-            <mesh filename="stl/f_middle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_middle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -318,7 +318,7 @@
       <visual name="f_distal_pst">
          <origin xyz="-2.398434946392576e-05 0.00042073257364413626 0.017646475317320408" rpy="1.9593220200595154e-05 0.002689843516656243 1.582276007411751"/>
          <geometry>
-            <mesh filename="stl/f_distal_pst.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/f_distal_pst.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -342,7 +342,7 @@
       <visual name="th_proximal">
          <origin xyz="-6.378894056540728e-06 -2.6031284627244637e-05 0.016715298411459745" rpy="-4.186875454471058e-06 0.0010962409823094266 0.3847587823606159"/>
          <geometry>
-            <mesh filename="stl/th_proximal.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/th_proximal.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -366,7 +366,7 @@
       <visual name="th_middle">
          <origin xyz="7.479629857400793e-05 -4.506977852869377e-05 0.015348398308984388" rpy="0.0 -0.0009035488116579948 0.0"/>
          <geometry>
-            <mesh filename="stl/th_middle.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/th_middle.stl"/>
          </geometry>
          <material name="white"/>
       </visual>
@@ -382,7 +382,7 @@
       <visual name="th_distal_pst">
          <origin xyz="-8.254509753145168e-07 0.000802518759472585 0.019553373143358997" rpy="-0.0001073181947076323 0.003173495876248822 1.5706693697416252"/>
          <geometry>
-            <mesh filename="stl/th_distal_pst.stl"/>
+            <mesh filename="file:///home/enzo/enze/dexgrabodqp/BODex/src/curobo/content/assets/robot/shadow_hand/stl/th_distal_pst.stl"/>
          </geometry>
          <material name="white"/>
       </visual>

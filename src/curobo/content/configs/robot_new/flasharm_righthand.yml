@@ -1,0 +1,138 @@
+##
+## Copyright (c) 2023 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+##
+
+robot_cfg:
+  robot_color: [0.8, 0.3, 0.2, 1.0]  # 机器人颜色 (可自定义)
+  
+  kinematics:
+    # ========== 基本配置 ==========
+    use_root_pose: True              # ✅ 浮动手，设为True
+    hand_pose_transfer_path: "hand_pose_transfer/kable_hand.yml"  # ⚠️ 需要创建这个文件
+    
+    # USD相关（可选，用于Isaac Sim可视化）
+    usd_path: "robot/pudu/kable_hand.usd"
+    usd_robot_root: "/robot"
+    isaac_usd_path: ""
+    usd_flip_joints: {}
+    usd_flip_joint_limits: []
+
+    # ========== 路径配置 ==========
+    urdf_path: "robot/pudu/Kable_Hand_obbs.urdf"
+    asset_root_path: "robot/pudu"
+    
+    # ========== 连杆配置 ==========
+    base_link: "base_link"           # 基座连杆
+    ee_link: "base_link"              # 末端执行器（浮动手通常=base_link）
+    link_names: [                     # 关键连杆（指尖，用于接触查询）
+      "Finger1_Link2",
+      "Finger2_Link2", 
+      "Finger3_Link2",
+      "Finger4_Link2",
+      "Thumb_Link2"
+    ]
+    lock_joints: null
+    extra_links: null
+
+    # ========== 关节耦合配置 ==========
+    # ⚠️ 注意：这个手有mimic约束，但BODex需要显式处理
+    # Gear关节驱动手指关节，需要在tendon_joints中声明
+    # tendon_joints: [
+    #   ['Finger1_Joint1', 'Finger1_Joint2'],  # 手指1的两个关节耦合
+    #   ['Finger2_Joint1', 'Finger2_Joint2'],  # 手指2
+    #   ['Finger3_Joint1', 'Finger3_Joint2'],  # 手指3
+    #   ['Finger4_Joint1', 'Finger4_Joint2'],  # 手指4
+    #   ['Thumb_Joint1', 'Thumb_Joint2']       # 拇指
+    # ]
+    
+    # ========== 梯度优化分组 ==========
+    # 每个手指作为一组，可以并行优化
+    grad_group_names: [
+      ['Gear_Joint1'],     # 驱动Finger1
+      ['Gear_Joint2'],     # 驱动Finger2
+      ['Gear_Joint3'],     # 驱动Finger3
+      ['Gear_Joint4'],     # 驱动Finger4
+      ['Thumb_Gear_Joint', 'Thumb_Side_Gear_Joint']  # 驱动拇指（含侧向）
+    ]
+    
+    # ========== 碰撞检测配置 ==========
+    collision_link_names: [
+      "base_link",
+      "Finger1_Link1", "Finger1_Link2",
+      "Finger2_Link1", "Finger2_Link2",
+      "Finger3_Link1", "Finger3_Link2",
+      "Finger4_Link1", "Finger4_Link2",
+      "Thumb_Link1", "Thumb_Link2"
+    ]
+    
+    collision_spheres: "spheres/kable_hand.yml"  # ⚠️ 需要创建球体配置
+    collision_sphere_buffer: 0.0
+    extra_collision_spheres: {}
+    
+    # 自碰撞忽略列表
+    self_collision_ignore: {
+      'base_link': [
+        'Finger1_Link1', 'Finger2_Link1', 'Finger3_Link1', 'Finger4_Link1', 
+        'Thumb_Link1'
+      ],
+      'Finger1_Link1': ['Finger1_Link2'],
+      'Finger1_Link2': [],
+      'Finger2_Link1': ['Finger2_Link2'],
+      'Finger2_Link2': [],
+      'Finger3_Link1': ['Finger3_Link2'],
+      'Finger3_Link2': [],
+      'Finger4_Link1': ['Finger4_Link2'],
+      'Finger4_Link2': [],
+      'Thumb_Link1': ['Thumb_Link2'],
+      'Thumb_Link2': []
+    }
+    
+    # 自碰撞缓冲距离
+    self_collision_buffer: {
+      'base_link': 0.0,
+      'Finger1_Link1': 0.0,
+      'Finger1_Link2': 0.001,  # 指尖留小余量
+      'Finger2_Link1': 0.0,
+      'Finger2_Link2': 0.001,
+      'Finger3_Link1': 0.0,
+      'Finger3_Link2': 0.001,
+      'Finger4_Link1': 0.0,
+      'Finger4_Link2': 0.001,
+      'Thumb_Link1': 0.0,
+      'Thumb_Link2': 0.001
+    }
+
+    # ========== 精确碰撞检测（mesh-to-mesh） ==========
+    use_global_cumul: True
+    mesh_link_names: [
+      "base_link",
+      "Finger1_Link1", "Finger1_Link2",
+      "Finger2_Link1", "Finger2_Link2",
+      "Finger3_Link1", "Finger3_Link2",
+      "Finger4_Link1", "Finger4_Link2",
+      "Thumb_Link1", "Thumb_Link2"
+    ]
+
+    # ========== 关节空间配置 ==========
+    cspace:
+      # ⚠️ 只包含独立控制的关节（5个Gear关节）
+      joint_names: [
+        'Gear_Joint1',        # 手指1
+        'Gear_Joint2',        # 手指2
+        'Gear_Joint3',        # 手指3
+        'Gear_Joint4',        # 手指4
+        'Thumb_Gear_Joint',   # 拇指主关节
+        'Thumb_Side_Gear_Joint'  # 拇指侧向关节（可选，如果需要独立控制）
+      ]
+      
+      # 初始配置（6个关节，全部张开=0）
+      retract_config: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      
+      # 零空间权重
+      null_space_weight: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      
+      # 关节空间距离权重
+      cspace_distance_weight: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      
+      max_jerk: 500.0
+      max_acceleration: 15.0
