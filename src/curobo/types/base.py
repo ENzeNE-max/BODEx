@@ -31,8 +31,16 @@ class TensorDeviceType:
     def to_device(self, data_tensor):
         if isinstance(data_tensor, torch.Tensor):
             return data_tensor.to(device=self.device, dtype=self.dtype)
-        else:
-            return torch.as_tensor(np.array(data_tensor), device=self.device, dtype=self.dtype)
+
+        # 统一转成 numpy array（可能是 0-d）
+        arr = np.array(data_tensor)
+
+        # 关键：标量 / 0-d array 没有 len()，会触发 “len() of unsized object”
+        if arr.ndim == 0:
+            return torch.tensor(arr.item(), device=self.device, dtype=self.dtype)
+
+        # 正常向量/矩阵
+        return torch.as_tensor(arr, device=self.device, dtype=self.dtype)
 
     def to_int8_device(self, data_tensor):
         return data_tensor.to(device=self.device, dtype=torch.int8)

@@ -1,0 +1,160 @@
+robot_cfg:
+  robot_color: [0.8, 0.3, 0.2, 1.0]
+
+  kinematics:
+    # ========= 基本 =========
+    use_root_pose: True
+    base_link: "base_link"
+    ee_link: "base_link"
+
+    # 需要你替换成工程内路径（相对 content root 或绝对路径）
+    urdf_path: "robot/pudu/Kable_Hand_decoupled.urdf"
+    asset_root_path: "robot/pudu"
+
+    # 浮动手 root pose 对齐（需要你创建）
+    hand_pose_transfer_path: "hand_pose_transfer/kable_hand.yml"
+
+    # ========= 关键 link（接触/可视化常用）=========
+    # 指尖 link（你用指尖当接触点，就保留这些）
+    link_names:
+      - "Finger1_Link2"
+      - "Finger2_Link2"
+      - "Finger3_Link2"
+      - "Finger4_Link2"
+      - "Thumb_Link2"
+
+    # ========= 锁死不需要的关节（避免引入额外DoF）=========
+    # 你现在要 11DoF 解耦：用 finger/thumb joints 作为独立变量
+    # 那 Gear_Joint 就锁死在默认值（一般为 0）
+    lock_joints:
+      - "Gear_Joint1"
+      - "Gear_Joint2"
+      - "Gear_Joint3"
+      - "Gear_Joint4"
+      - "Thumb_Gear_Joint"
+
+    extra_links: null
+
+    # ========= 梯度分组（类似 ShadowHand：每指一组）=========
+    grad_group_names:
+      - ["Finger1_Joint1", "Finger1_Joint2"]
+      - ["Finger2_Joint1", "Finger2_Joint2"]
+      - ["Finger3_Joint1", "Finger3_Joint2"]
+      - ["Finger4_Joint1", "Finger4_Joint2"]
+      - ["Thumb_Side_Gear_Joint", "Thumb_Joint1", "Thumb_Joint2"]
+
+    # 解耦假设下不需要 tendon/mimic 耦合
+    tendon_joints: []
+
+    # ========= 碰撞配置 =========
+    collision_spheres: "spheres/kable_hand.yml"   # 需要你创建
+    collision_sphere_buffer: 0.0
+    extra_collision_spheres: {}
+
+    # 你的 URDF 里所有 link 都有 collision mesh：建议全列上
+    collision_link_names:
+      - "base_link"
+      - "Gear_Link1"
+      - "Gear_Link2"
+      - "Gear_Link3"
+      - "Gear_Link4"
+      - "Thumb_Gear_Link"
+      - "Thumb_Side_Gear_Link"
+      - "Thumb_Link1"
+      - "Thumb_Link2"
+      - "Finger1_Link1"
+      - "Finger1_Link2"
+      - "Finger2_Link1"
+      - "Finger2_Link2"
+      - "Finger3_Link1"
+      - "Finger3_Link2"
+      - "Finger4_Link1"
+      - "Finger4_Link2"
+
+    # 自碰撞忽略（最小可用版本：忽略相邻段 + base 与根部相连段）
+    # 后续你可以根据碰撞误报/漏报再精修
+    self_collision_ignore:
+      base_link:
+        - "Finger1_Link1"
+        - "Finger2_Link1"
+        - "Finger3_Link1"
+        - "Finger4_Link1"
+        - "Thumb_Side_Gear_Link"
+        - "Thumb_Gear_Link"
+        - "Gear_Link1"
+        - "Gear_Link2"
+        - "Gear_Link3"
+        - "Gear_Link4"
+      Finger1_Link1: ["Finger1_Link2"]
+      Finger2_Link1: ["Finger2_Link2"]
+      Finger3_Link1: ["Finger3_Link2"]
+      Finger4_Link1: ["Finger4_Link2"]
+      Thumb_Side_Gear_Link: ["Thumb_Link1"]
+      Thumb_Link1: ["Thumb_Link2"]
+
+    # 自碰撞 buffer（指尖给一点余量更稳）
+    self_collision_buffer:
+      base_link: 0.0
+      Finger1_Link1: 0.0
+      Finger1_Link2: 0.001
+      Finger2_Link1: 0.0
+      Finger2_Link2: 0.001
+      Finger3_Link1: 0.0
+      Finger3_Link2: 0.001
+      Finger4_Link1: 0.0
+      Finger4_Link2: 0.001
+      Thumb_Side_Gear_Link: 0.0
+      Thumb_Link1: 0.0
+      Thumb_Link2: 0.001
+      Gear_Link1: 0.0
+      Gear_Link2: 0.0
+      Gear_Link3: 0.0
+      Gear_Link4: 0.0
+      Thumb_Gear_Link: 0.0
+
+    # ========= mesh-to-mesh / 最近点查询 =========
+    use_global_cumul: True
+    mesh_link_names:
+      - "base_link"
+      - "Gear_Link1"
+      - "Gear_Link2"
+      - "Gear_Link3"
+      - "Gear_Link4"
+      - "Thumb_Gear_Link"
+      - "Thumb_Side_Gear_Link"
+      - "Thumb_Link1"
+      - "Thumb_Link2"
+      - "Finger1_Link1"
+      - "Finger1_Link2"
+      - "Finger2_Link1"
+      - "Finger2_Link2"
+      - "Finger3_Link1"
+      - "Finger3_Link2"
+      - "Finger4_Link1"
+      - "Finger4_Link2"
+
+    # ========= 关节空间（11DoF 解耦）=========
+    cspace:
+      # 这 11 个就是优化变量，result.solution 也会按这个顺序输出
+      joint_names:
+        - "Finger1_Joint1"
+        - "Finger1_Joint2"
+        - "Finger2_Joint1"
+        - "Finger2_Joint2"
+        - "Finger3_Joint1"
+        - "Finger3_Joint2"
+        - "Finger4_Joint1"
+        - "Finger4_Joint2"
+        - "Thumb_Side_Gear_Joint"
+        - "Thumb_Joint1"
+        - "Thumb_Joint2"
+
+      # 初始/收回位姿：你的这些关节 upper=0，下弯是负数，所以 0 通常是张开态
+      retract_config: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+      null_space_weight:        [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      cspace_distance_weight:   [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+      max_jerk: 500.0
+      max_acceleration: 15.0
+

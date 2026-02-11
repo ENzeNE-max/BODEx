@@ -51,8 +51,8 @@ def scenecfg2worldcfg(scene_cfg):
                 world_cfg["cuboid"] = {}
             assert obj_cfg["pose"][3] == 1
             world_cfg["cuboid"]["table"] = {
-                "dims": [5.0, 5.0, 0.2],
-                "pose": [0.0, 0.0, -0.1, 1, 0, 0, 0.0],
+                "dims": [1.0, 1.2, 0.05],
+                "pose": [-0.1, 0.0, 0.875, 1, 0, 0, 0.0],
             }
         else:
             raise NotImplementedError("Unsupported object type")

@@ -1,0 +1,136 @@
+robot_cfg:
+  robot_color: [0.8, 0.3, 0.2, 1.0]
+
+  kinematics:
+   
+    use_root_pose: True
+    hand_pose_transfer_path: "hand_pose_transfer/pudu.yml"   
+
+    
+    urdf_path: "robot/pudu/hand.urdf"
+    asset_root_path: "robot/pudu"
+
+    base_link: "base_link"
+    ee_link: "base_link"
+
+   
+    link_names:
+      - "finger1_tip_link"
+      - "finger2_tip_link"
+      - "finger3_tip_link"
+      - "finger4_tip_link"
+      - "thumb_tip_link"
+
+    lock_joints: null
+    extra_links: null
+
+   
+    tendon_joints: null
+
+   
+    grad_group_names:
+      - ["finger1_joint1", "finger1_joint2"]
+      - ["finger2_joint1", "finger2_joint2"]
+      - ["finger3_joint1", "finger3_joint2"]
+      - ["finger4_joint1", "finger4_joint2"]
+      - ["thumb_side_joint", "thumb_joint1", "thumb_joint2"]
+
+  
+    collision_link_names:
+      - "base_link"
+      - "finger1_link1"
+      - "finger1_link2"
+      - "finger1_tip_link"
+      - "finger2_link1"
+      - "finger2_link2"
+      - "finger2_tip_link"
+      - "finger3_link1"
+      - "finger3_link2"
+      - "finger3_tip_link"
+      - "finger4_link1"
+      - "finger4_link2"
+      - "finger4_tip_link"
+      - "thumb_side_link"
+      - "thumb_link1"
+      - "thumb_link2"
+      - "thumb_tip_link"
+
+    collision_spheres: "spheres/pudu_hand_auto.yml" 
+    collision_sphere_buffer: 0.0
+    extra_collision_spheres: {}
+
+ 
+    self_collision_ignore:
+      base_link: ["finger1_link1", "finger2_link1", "finger3_link1", "finger4_link1", "thumb_side_link"]
+      finger1_link1: ["finger1_link2"]
+      finger1_link2: ["finger1_tip_link"]
+      finger2_link1: ["finger2_link2"]
+      finger2_link2: ["finger2_tip_link"]
+      finger3_link1: ["finger3_link2"]
+      finger3_link2: ["finger3_tip_link"]
+      finger4_link1: ["finger4_link2"]
+      finger4_link2: ["finger4_tip_link"]
+      thumb_side_link: ["thumb_link1"]
+      thumb_link1: ["thumb_link2"]
+      thumb_link2: ["thumb_tip_link"]
+
+    self_collision_buffer:
+      base_link: 0.0
+      finger1_link1: 0.0
+      finger1_link2: 0.0
+      finger1_tip_link: 0.001
+      finger2_link1: 0.0
+      finger2_link2: 0.0
+      finger2_tip_link: 0.001
+      finger3_link1: 0.0
+      finger3_link2: 0.0
+      finger3_tip_link: 0.001
+      finger4_link1: 0.0
+      finger4_link2: 0.0
+      finger4_tip_link: 0.001
+      thumb_side_link: 0.0
+      thumb_link1: 0.0
+      thumb_link2: 0.0
+      thumb_tip_link: 0.001
+
+
+    use_global_cumul: True
+    mesh_link_names:
+      - "base_link"
+      - "finger1_link1"
+      - "finger1_link2"
+      - "finger1_tip_link"
+      - "finger2_link1"
+      - "finger2_link2"
+      - "finger2_tip_link"
+      - "finger3_link1"
+      - "finger3_link2"
+      - "finger3_tip_link"
+      - "finger4_link1"
+      - "finger4_link2"
+      - "finger4_tip_link"
+      - "thumb_side_link"
+      - "thumb_link1"
+      - "thumb_link2"
+      - "thumb_tip_link"
+
+
+    cspace:
+      joint_names:
+        - "finger1_joint1"
+        - "finger1_joint2"
+        - "finger2_joint1"
+        - "finger2_joint2"
+        - "finger3_joint1"
+        - "finger3_joint2"
+        - "finger4_joint1"
+        - "finger4_joint2"
+        - "thumb_side_joint"
+        - "thumb_joint1"
+        - "thumb_joint2"
+
+      retract_config: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      null_space_weight: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      cspace_distance_weight: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      max_jerk: 500.0
+      max_acceleration: 15.0

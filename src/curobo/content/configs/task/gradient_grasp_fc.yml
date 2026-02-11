@@ -30,18 +30,18 @@ cost:
     weight: [100, 1000, 10] # grasp loss, dist loss, regu loss
     perturb_strength_bound: [0.01, 0.02]
   cspace_cfg:
-    weight: 0.0
+    weight: [0.0]
   bound_cfg:
-    weight: 100.0
+    weight: [100.0]
     activation_distance: [0.1]
     null_space_weight: [0.0]
   primitive_collision_cfg:
-    weight: 100.0
+    weight: [100.0]
     use_sweep: False
     classify: False
     activation_distance: 0.01
   self_collision_cfg:
-    weight: 100.0
+    weight: [100.0]
     classify: False
     activation_distance: 0.002
 

@@ -202,8 +202,12 @@ class WorldMeshCollision(WorldPrimitiveCollision):
             self._contact_robot_convex_meshes.append(robot_hppmesh)
             self._contact_robot_sphere_param.append(sphere_param)
             self._contact_robot_offset_pose.append(rm.pose)
-        self._contact_robot_offset_pose = self.tensor_args.to_device(np.stack(self._contact_robot_offset_pose))
-        self._contact_robot_sphere_param = self.tensor_args.to_device(np.stack(self._contact_robot_sphere_param))
+        self._contact_robot_offset_pose = self.tensor_args.to_device(
+            torch.stack([x if isinstance(x, torch.Tensor) else torch.as_tensor(x) for x in self._contact_robot_offset_pose], dim=0)
+        )
+        self._contact_robot_sphere_param = self.tensor_args.to_device(
+            torch.stack([x if isinstance(x, torch.Tensor) else torch.as_tensor(x) for x in self._contact_robot_sphere_param], dim=0)
+        )
         return
     
     def load_contact_robot_pc(self, robot_meshes: List[Mesh]):

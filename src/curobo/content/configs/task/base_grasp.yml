@@ -18,14 +18,14 @@ world_collision_checker_cfg:
 
 constraint:
   primitive_collision_cfg:
-    weight: 1.0
+    weight: [1.0]
     use_sweep: False
     classify: False
     sum_distance: False
     compute_esdf: True
     activation_distance: 0.0
   self_collision_cfg:
-    weight: 1.0
+    weight: [1.0]
     classify: False
     activation_distance: 0.0
   bound_cfg:
@@ -38,11 +38,11 @@ convergence:
     weight: [1.0, 1.0, 0.0] # angle, dist, regu
     perturb_strength_bound: [0.01, 0.02]
   cspace_cfg:
-    weight: 1.0
+    weight: [1.0]
     terminal: True
     run_weight: 1.0
   null_space_cfg:
-    weight: 1.0
+    weight: [1.0]
     terminal: True
     run_weight: 1.0
     
